@@ -1,19 +1,47 @@
 {
   "name": "cue-span-align",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.2.0",
+  "private": false,
   "description": "Align caption scripts to measured word spans without inventing timestamps",
   "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=20"
   },
-  "exports": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./core": "./src/core.mjs"
+  },
   "bin": {
     "cue-span-align": "./bin/align.mjs"
   },
   "scripts": {
     "test": "node --test",
-    "demo": "node bin/align.mjs examples/tajik.json"
-  }
+    "demo": "node bin/align.mjs examples/tajik.json",
+    "benchmark": "node examples/evaluate.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akbarholturaev11-lang/cue-span-align.git"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "examples/",
+    "PROVENANCE.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "caption",
+    "subtitle",
+    "speech-recognition",
+    "word-timing",
+    "tajik",
+    "uzbek"
+  ]
 }

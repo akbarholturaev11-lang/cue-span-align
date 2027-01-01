@@ -34,4 +34,16 @@ const result = align({
 
 ## Development
 
-Run `node --test`. A pull request should include a small synthetic example and expected spans; do not attach real user transcripts, recordings or credentials. CI tests Node 20, 22 and 24. This package is source-first; `private:true` prevents accidental npm publication. See [provenance](PROVENANCE.md) and [MIT terms](LICENSE).
+Run `node --test`. A pull request should include a small synthetic example and expected spans; do not attach real user transcripts, recordings or credentials. CI tests Node 20, 22 and 24. This package is dependency-free and source-first. See [provenance](PROVENANCE.md) and [MIT terms](LICENSE).
+
+## Reproducible language examples
+
+Run `node examples/evaluate.mjs` to check twelve hand-labeled synthetic fixtures across Tajik, Russian and Uzbek. Nine cases should align; three contain missing, substituted or surplus speech and should fail. Six of twelve are classified correctly by the simple exact-word/equal-count baseline. This implementation matches all twelve expected results; it carries all 19 successful output intervals from observed input boundaries. These deliberately selected fixtures demonstrate behavior and regression coverage, not ASR accuracy, broad adoption or a representative benchmark.
+
+Run `node examples/remotion-shape.mjs` for JSON shaped like a [Remotion Caption](https://www.remotion.dev/docs/captions/caption). It preserves the input bounds and marks point timestamp and confidence as unknown. This mapping is a shape example, not a verified Remotion renderer integration.
+
+Advanced integrations can import `alignSpokenTokens` from `cue-span-align/core` (or `./src/core.mjs` from source). This lower-level API accepts reference objects with `text`, timed recognizer objects, a caller-defined deterministic equality callback and optional `maxMergeParts` (default 3). It returns `{aligned}` or `{failedAt}`. It preserves recognizer metadata and does **not** validate token bounds or callback behavior; application code must validate inputs first. It is designed for ordinary non-Han token comparisons (Chinese phrase/reading rules are outside scope). Prefer the validated `align` interface unless an existing pipeline supplies validation and locale policy.
+
+## Distribution
+
+The source archive is publish-ready; npm registry availability is a separate step. A maintainer can inspect the explicit npm allowlist with `npm pack --dry-run --json`, then build a tarball with `npm pack`. No package registry publication occurs during tests. Source checkouts keep working without installing dependencies.

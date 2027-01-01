@@ -1,0 +1,138 @@
+{
+  "locale": "tg-TJ",
+  "synthetic": true,
+  "cases": [
+    {
+      "name": "tg-exact",
+      "expected": [
+        "Ман",
+        "рафтам"
+      ],
+      "recognized": [
+        {
+          "text": "Ман",
+          "startMs": 0,
+          "endMs": 250
+        },
+        {
+          "text": "рафтам",
+          "startMs": 260,
+          "endMs": 700
+        }
+      ],
+      "gold": {
+        "ok": true,
+        "cues": [
+          {
+            "text": "Ман",
+            "startMs": 0,
+            "endMs": 250
+          },
+          {
+            "text": "рафтам",
+            "startMs": 260,
+            "endMs": 700
+          }
+        ]
+      }
+    },
+    {
+      "name": "tg-diacritic-split",
+      "expected": [
+        "Ӯ",
+        "китоб",
+        "хонд"
+      ],
+      "recognized": [
+        {
+          "text": "У",
+          "startMs": 0,
+          "endMs": 110
+        },
+        {
+          "text": "кит",
+          "startMs": 180,
+          "endMs": 270
+        },
+        {
+          "text": "об",
+          "startMs": 280,
+          "endMs": 370
+        },
+        {
+          "text": "хонд",
+          "startMs": 430,
+          "endMs": 650
+        }
+      ],
+      "gold": {
+        "ok": true,
+        "cues": [
+          {
+            "text": "Ӯ",
+            "startMs": 0,
+            "endMs": 110
+          },
+          {
+            "text": "китоб",
+            "startMs": 180,
+            "endMs": 370,
+            "mergedParts": 2
+          },
+          {
+            "text": "хонд",
+            "startMs": 430,
+            "endMs": 650
+          }
+        ]
+      }
+    },
+    {
+      "name": "tg-long-vowel",
+      "expected": [
+        "чӣ"
+      ],
+      "recognized": [
+        {
+          "text": "чи",
+          "startMs": 5,
+          "endMs": 260
+        }
+      ],
+      "gold": {
+        "ok": true,
+        "cues": [
+          {
+            "text": "чӣ",
+            "startMs": 5,
+            "endMs": 260
+          }
+        ]
+      }
+    },
+    {
+      "name": "tg-missing",
+      "expected": [
+        "Ӯ",
+        "китоб",
+        "хонд"
+      ],
+      "recognized": [
+        {
+          "text": "Ӯ",
+          "startMs": 0,
+          "endMs": 110
+        },
+        {
+          "text": "хонд",
+          "startMs": 430,
+          "endMs": 650
+        }
+      ],
+      "gold": {
+        "ok": false,
+        "failedAt": 1
+      }
+    }
+  ]
+}

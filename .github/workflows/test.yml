@@ -17,3 +17,16 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: node --test
       - run: node bin/align.mjs examples/tajik.json
+      - run: node examples/evaluate.mjs
+      - run: node examples/remotion-shape.mjs
+      - name: Verify package and installed entry points offline
+        run: |
+          npm pack --dry-run --json > "$RUNNER_TEMP/pack.json"
+          node scripts/assert-pack.mjs "$RUNNER_TEMP/pack.json"
+          npm pack --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/cue-consumer"
+          cd "$RUNNER_TEMP/cue-consumer"
+          printf '{"name":"cue-consumer","private":true,"type":"module"}\n' > package.json
+          npm install --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/cue-span-align-0.2.0.tgz"
+          node --input-type=module -e 'import {align} from "cue-span-align"; import {alignSpokenTokens} from "cue-span-align/core"; if(typeof align!=="function" || typeof alignSpokenTokens!=="function") process.exit(1)'
+          ./node_modules/.bin/cue-span-align node_modules/cue-span-align/examples/tajik.json

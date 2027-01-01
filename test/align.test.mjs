@@ -64,3 +64,10 @@ test("CLI prints help and enforces byte limit",()=>{
  assert.equal(exec(["one","two"]).status,2);
  assert.equal(exec([], " ".repeat(4*1024*1024+1)).status,2);
 });
+
+test("the documented twelve synthetic multilingual cases match explicit gold outputs",()=>{
+ const r=spawnSync(process.execPath,[fileURLToPath(new URL("../examples/evaluate.mjs",import.meta.url))],{encoding:"utf8"});
+ assert.equal(r.status,0,r.stderr);
+ const totals=JSON.parse(r.stdout.split("\n").find(x=>x.startsWith("TOTAL ")).slice(6));
+ assert.deepEqual(totals,{cases:12,positive:9,negative:3,exactBaselineCorrect:6,candidateCorrect:12,exactBaselineAcceptedPositive:3,candidateAcceptedPositive:9,candidateRejectedNegative:3,observedEnvelopeChecks:19});
+});

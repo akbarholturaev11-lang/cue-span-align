@@ -1,0 +1,3 @@
+# Provenance
+
+The locale spelling folds and positional split/join/resegmentation code in `src/core.mjs` were adapted from a caption-processing module maintained by Akbar Holturaev. This public subset deliberately omits product-specific speech rules, integrations and data. Its interface, input validation, example, tests, CI and documentation were created for this standalone version. No third-party libraries, recordings, dictionaries, corpora or model weights are distributed. Examples are synthetic. CI references separately licensed GitHub-hosted actions; their code is not vendored. The MIT grant applies only to the material distributed in this package, not the originating product or its history.

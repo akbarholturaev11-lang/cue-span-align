@@ -1,0 +1,19 @@
+{
+  "name": "cue-span-align",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Align caption scripts to measured word spans without inventing timestamps",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": "./src/index.mjs",
+  "bin": {
+    "cue-span-align": "./bin/align.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/align.mjs examples/tajik.json"
+  }
+}

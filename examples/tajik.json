@@ -1,0 +1,30 @@
+{
+  "locale": "tg-TJ",
+  "expected": [
+    "Ӯ",
+    "китоб",
+    "хонд"
+  ],
+  "recognized": [
+    {
+      "text": "У",
+      "startMs": 0,
+      "endMs": 110
+    },
+    {
+      "text": "кит",
+      "startMs": 180,
+      "endMs": 270
+    },
+    {
+      "text": "об",
+      "startMs": 280,
+      "endMs": 370
+    },
+    {
+      "text": "хонд",
+      "startMs": 430,
+      "endMs": 650
+    }
+  ]
+}

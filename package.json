@@ -1,16 +1,24 @@
 {
   "name": "cue-span-align",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": false,
-  "description": "Align caption scripts to measured word spans without inventing timestamps",
+  "description": "Match caption scripts to existing ASR word timestamps without guessing timings",
   "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=20"
   },
   "exports": {
-    ".": "./src/index.mjs",
-    "./core": "./src/core.mjs"
+    ".": {
+      "types": "./src/index.d.mts",
+      "import": "./src/index.mjs",
+      "default": "./src/index.mjs"
+    },
+    "./core": {
+      "types": "./src/core.d.mts",
+      "import": "./src/core.mjs",
+      "default": "./src/core.mjs"
+    }
   },
   "bin": {
     "cue-span-align": "./bin/align.mjs"
@@ -18,7 +26,8 @@
   "scripts": {
     "test": "node --test",
     "demo": "node bin/align.mjs examples/tajik.json",
-    "benchmark": "node examples/evaluate.mjs"
+    "benchmark": "node examples/evaluate.mjs",
+    "test:types": "tsc --noEmit --strict --module nodenext --target es2022 scripts/types-smoke.mts"
   },
   "repository": {
     "type": "git",
@@ -30,7 +39,8 @@
     "examples/",
     "PROVENANCE.md",
     "SECURITY.md",
-    "CONTRIBUTING.md"
+    "CONTRIBUTING.md",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "access": "public",
@@ -38,10 +48,23 @@
   },
   "keywords": [
     "caption",
-    "subtitle",
+    "subtitles",
     "speech-recognition",
-    "word-timing",
+    "asr",
+    "word-timestamps",
+    "transcript-alignment",
+    "caption-alignment",
+    "whisper",
+    "uzbek",
     "tajik",
-    "uzbek"
-  ]
+    "russian"
+  ],
+  "types": "./src/index.d.mts",
+  "homepage": "https://github.com/akbarholturaev11-lang/cue-span-align#readme",
+  "bugs": {
+    "url": "https://github.com/akbarholturaev11-lang/cue-span-align/issues"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
 }

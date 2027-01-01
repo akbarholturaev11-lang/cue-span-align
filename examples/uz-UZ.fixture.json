@@ -1,0 +1,138 @@
+{
+  "locale": "uz-UZ",
+  "synthetic": true,
+  "cases": [
+    {
+      "name": "uz-exact",
+      "expected": [
+        "Men",
+        "keldim"
+      ],
+      "recognized": [
+        {
+          "text": "Men",
+          "startMs": 0,
+          "endMs": 160
+        },
+        {
+          "text": "keldim",
+          "startMs": 180,
+          "endMs": 440
+        }
+      ],
+      "gold": {
+        "ok": true,
+        "cues": [
+          {
+            "text": "Men",
+            "startMs": 0,
+            "endMs": 160
+          },
+          {
+            "text": "keldim",
+            "startMs": 180,
+            "endMs": 440
+          }
+        ]
+      }
+    },
+    {
+      "name": "uz-apostrophe",
+      "expected": [
+        "oʻqish",
+        "kerak"
+      ],
+      "recognized": [
+        {
+          "text": "o’qish",
+          "startMs": 0,
+          "endMs": 300
+        },
+        {
+          "text": "kerak",
+          "startMs": 320,
+          "endMs": 510
+        }
+      ],
+      "gold": {
+        "ok": true,
+        "cues": [
+          {
+            "text": "oʻqish",
+            "startMs": 0,
+            "endMs": 300
+          },
+          {
+            "text": "kerak",
+            "startMs": 320,
+            "endMs": 510
+          }
+        ]
+      }
+    },
+    {
+      "name": "uz-resegmentation",
+      "expected": [
+        "bir",
+        "oz"
+      ],
+      "recognized": [
+        {
+          "text": "bi",
+          "startMs": 0,
+          "endMs": 120
+        },
+        {
+          "text": "roz",
+          "startMs": 140,
+          "endMs": 430
+        }
+      ],
+      "gold": {
+        "ok": true,
+        "cues": [
+          {
+            "text": "bir",
+            "startMs": 0,
+            "endMs": 430,
+            "sharedBy": 2
+          },
+          {
+            "text": "oz",
+            "startMs": 0,
+            "endMs": 430,
+            "sharedBy": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "uz-extra",
+      "expected": [
+        "Men",
+        "keldim"
+      ],
+      "recognized": [
+        {
+          "text": "Men",
+          "startMs": 0,
+          "endMs": 160
+        },
+        {
+          "text": "keldim",
+          "startMs": 180,
+          "endMs": 440
+        },
+        {
+          "text": "bugun",
+          "startMs": 460,
+          "endMs": 650
+        }
+      ],
+      "gold": {
+        "ok": false,
+        "failedAt": 2
+      }
+    }
+  ]
+}

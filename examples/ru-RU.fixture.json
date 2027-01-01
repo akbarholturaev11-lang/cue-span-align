@@ -1,0 +1,139 @@
+{
+  "locale": "ru-RU",
+  "synthetic": true,
+  "cases": [
+    {
+      "name": "ru-exact",
+      "expected": [
+        "Это",
+        "дом"
+      ],
+      "recognized": [
+        {
+          "text": "Это",
+          "startMs": 0,
+          "endMs": 100
+        },
+        {
+          "text": "дом",
+          "startMs": 120,
+          "endMs": 350
+        }
+      ],
+      "gold": {
+        "ok": true,
+        "cues": [
+          {
+            "text": "Это",
+            "startMs": 0,
+            "endMs": 100
+          },
+          {
+            "text": "дом",
+            "startMs": 120,
+            "endMs": 350
+          }
+        ]
+      }
+    },
+    {
+      "name": "ru-shared-span",
+      "expected": [
+        "Это",
+        "то",
+        "же",
+        "самое"
+      ],
+      "recognized": [
+        {
+          "text": "Это",
+          "startMs": 0,
+          "endMs": 150
+        },
+        {
+          "text": "тоже",
+          "startMs": 170,
+          "endMs": 380
+        },
+        {
+          "text": "самое",
+          "startMs": 450,
+          "endMs": 600
+        }
+      ],
+      "gold": {
+        "ok": true,
+        "cues": [
+          {
+            "text": "Это",
+            "startMs": 0,
+            "endMs": 150
+          },
+          {
+            "text": "то",
+            "startMs": 170,
+            "endMs": 380,
+            "sharedBy": 2
+          },
+          {
+            "text": "же",
+            "startMs": 170,
+            "endMs": 380,
+            "sharedBy": 2
+          },
+          {
+            "text": "самое",
+            "startMs": 450,
+            "endMs": 600
+          }
+        ]
+      }
+    },
+    {
+      "name": "ru-spelling",
+      "expected": [
+        "Ёлка"
+      ],
+      "recognized": [
+        {
+          "text": "Елка",
+          "startMs": 200,
+          "endMs": 600
+        }
+      ],
+      "gold": {
+        "ok": true,
+        "cues": [
+          {
+            "text": "Ёлка",
+            "startMs": 200,
+            "endMs": 600
+          }
+        ]
+      }
+    },
+    {
+      "name": "ru-substitution",
+      "expected": [
+        "новый",
+        "дом"
+      ],
+      "recognized": [
+        {
+          "text": "старый",
+          "startMs": 0,
+          "endMs": 220
+        },
+        {
+          "text": "дом",
+          "startMs": 250,
+          "endMs": 400
+        }
+      ],
+      "gold": {
+        "ok": false,
+        "failedAt": 0
+      }
+    }
+  ]
+}

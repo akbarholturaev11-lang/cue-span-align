@@ -15,18 +15,25 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ matrix.node }}
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node --test
+      - run: npm run test:types
       - run: node bin/align.mjs examples/tajik.json
       - run: node examples/evaluate.mjs
       - run: node examples/remotion-shape.mjs
+      - run: node examples/whisper-demo.mjs
       - name: Verify package and installed entry points offline
         run: |
           npm pack --dry-run --json > "$RUNNER_TEMP/pack.json"
           node scripts/assert-pack.mjs "$RUNNER_TEMP/pack.json"
-          npm pack --pack-destination "$RUNNER_TEMP"
+          npm pack --pack-destination "$RUNNER_TEMP" --json > "$RUNNER_TEMP/actual-pack.json"
+          PACKAGE_FILE=$(node --input-type=module -e 'import fs from "node:fs"; console.log(JSON.parse(fs.readFileSync(process.argv[1]))[0].filename)' "$RUNNER_TEMP/actual-pack.json")
           mkdir "$RUNNER_TEMP/cue-consumer"
           cd "$RUNNER_TEMP/cue-consumer"
           printf '{"name":"cue-consumer","private":true,"type":"module"}\n' > package.json
-          npm install --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/cue-span-align-0.2.0.tgz"
+          npm install --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/$PACKAGE_FILE"
           node --input-type=module -e 'import {align} from "cue-span-align"; import {alignSpokenTokens} from "cue-span-align/core"; if(typeof align!=="function" || typeof alignSpokenTokens!=="function") process.exit(1)'
           ./node_modules/.bin/cue-span-align node_modules/cue-span-align/examples/tajik.json
+          node node_modules/cue-span-align/examples/whisper-demo.mjs
+          cp "$GITHUB_WORKSPACE/scripts/types-smoke.mts" .
+          node "$GITHUB_WORKSPACE/node_modules/typescript/bin/tsc" --noEmit --strict --module nodenext --target es2022 types-smoke.mts
